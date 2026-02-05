@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paint Brush</title>
+</head>
+<body>
+<h3> PAINT BRUSH</h3>
+<canvas id="paper" width="400" height="300" style="border:1px solid black"></canvas><!-- specaial tag for styling the background-->
+<!-- means this will help to get us a paper or platform or animation putting-->
+<script>
+    let aksh = document.getElementById("paper");
+    let brush = aksh.getContext("2d");//
+    let drawing = false;
+
+    aksh.onmousedown = function () {//means pressing and drawing function,
+        drawing = true;
+    };
+    aksh.onmouseup = function () {//means not drawing(not pressing)
+        drawing = false;
+        brush.beginPath();//it reset the path of brush when we draw again
+    };
+    aksh.onmousemove = function (m) { 
+        if (drawing == false) {//check if we are pressing and drawing
+            return;
+        }
+        brush.lineWidth =2;
+        brush.lineCap ="square";
+        brush.lineTo(m.offsetX, m.offsetY); //where to draw line till in x axis means left-right and y up-down
+        brush.stroke();//to show the drawing
+
+        brush.beginPath();
+        brush.moveTo(m.offsetX, m.offsetY);//do not draw but moving mouse
+    };
+</script>
+
+</body>
+</html>

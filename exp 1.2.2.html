@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Product store</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+    select { padding: 6px; margin: 10px 10px 20px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: rgb(136, 193, 243);
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+    .price{ font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>akshara's Dynamic Product Filter</h2>
+
+  
+  <select id="category">
+    <option value="All">All</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Fashion">Fashion</option>
+    <option value="formals">Home</option>
+  </select>
+  <div class="grid" id="products"></div>
+  <script>
+    const products = [
+      { id: 1, name: "Headphones", category: "Electronics", price: 2500 },
+      { id: 2, name: "T-Shirt", category: "Fashion", price: 600 },
+      { id: 3, name: "pants", category: "formals", price: 250 }
+    ];
+
+    const category = document.getElementById("category");
+    const productBox = document.getElementById("products");
+
+    function showProducts() {
+      let list = [...products];
+
+      // FILTER
+      if (category.value !== "All") {
+        list = list.filter(p => p.category === category.value);
+      }
+
+      // DISPLAY
+      productBox.innerHTML = "";
+      list.forEach(p => {
+        productBox.innerHTML += `
+          <div class="card">
+            <h3>${p.name}</h3>
+            <p>${p.category}</p>
+            <p class="price">₹ ${p.price}</p>
+          </div>
+        `;
+      });
+    }
+
+    category.addEventListener("change", showProducts);
+
+    showProducts();
+  </script>
+
+</body>
+</html>

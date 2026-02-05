@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPERIMENT-1.2.1</title>
+    <style>
+        h1{
+            text-align: center;
+            color: maroon;
+            text-shadow: 2px 2px 5px black;
+        }
+        h2{
+            text-align: center;
+            color: maroon;
+            text-shadow: 2px 2px 5px black;
+            
+        }
+        body{
+            background-color: pink;
+            text-shadow: 2px 2px 5px black;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <h1>LIVE CHARACTER COUNTER</h1>
+<h2>
+    <textarea id="ta" rows="10" cols="50"></textarea>
+
+    <p>Total characters are:- <span id="c">0</span>  🥲</p>
+    
+</h2>
+    <script>
+        let ta = document.getElementById('ta');
+        ta.addEventListener("input", () => {
+            let len = ta.value.length;
+            document.getElementById('c').innerText = len;
+        });
+    </script>
+</body>
+</html>
